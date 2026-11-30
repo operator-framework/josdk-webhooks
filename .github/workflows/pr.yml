@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 17 ]
+        java: [ 21 ]
         distribution: [ temurin ]
     steps:
       - uses: actions/checkout@v7
@@ -31,11 +31,12 @@ jobs:
       - name: Run unit tests
         run: ./mvnw ${MAVEN_ARGS} -B test --file pom.xml
   spring-boot-e2e-tests:
-    runs-on: ubuntu-latest
+    # manusa/actions-setup-minikube@v2.14.0 does not support Ubuntu 26 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     needs: build
     strategy:
       matrix:
-        java: [ 17 ]
+        java: [ 21 ]
         distribution: [ temurin ]
     steps:
       - uses: actions/checkout@v7
@@ -63,11 +64,12 @@ jobs:
           ./mvnw ${MAVEN_ARGS} test -Pend-to-end-tests  
           
   quarkus-e2e-tests:
-    runs-on: ubuntu-latest
+    # manusa/actions-setup-minikube@v2.14.0 does not support Ubuntu 26 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     needs: build
     strategy:
       matrix:
-        java: [ 17 ]
+        java: [ 21 ]
         distribution: [ temurin ]
     steps:
       - uses: actions/checkout@v7

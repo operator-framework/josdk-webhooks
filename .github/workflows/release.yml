@@ -12,7 +12,7 @@ jobs:
       - name: Set up Java and Maven
         uses: actions/setup-java@v6
         with:
-          java-version: 17
+          java-version: 21
           distribution: temurin
           cache: 'maven'
           server-id: central
@@ -28,7 +28,7 @@ jobs:
           RELEASE_VERSION: ${{ github.event.release.tag_name }}
 
       - name: Publish to Apache Maven Central
-        run: mvn package deploy -Prelease
+        run: ./mvnw ${MAVEN_ARGS} package deploy -Prelease
         env:
           MAVEN_USERNAME: ${{ secrets.NEXUS_USERNAME }}
           MAVEN_CENTRAL_TOKEN: ${{ secrets.NEXUS_PASSWORD }}
@@ -42,7 +42,7 @@ jobs:
       - name: Set up Java and Maven
         uses: actions/setup-java@v6
         with:
-          java-version: 17
+          java-version: 21
           distribution: temurin
           cache: 'maven'
       - name: change version to release version
