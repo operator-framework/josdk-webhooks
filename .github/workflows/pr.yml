@@ -80,10 +80,10 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: 'maven'
       - name: Setup Minikube-Kubernetes
-        uses: manusa/actions-setup-minikube@v2.14.0
+        uses: manusa/actions-setup-minikube@v2.17.1
         with:
-          minikube version: v1.25.2
-          kubernetes version: v1.23.6
+          minikube version: v1.39.0
+          kubernetes version: v1.37.2
           github token: ${{ secrets.GITHUB_TOKEN }}
           driver: docker
       - name: Run E2E Test

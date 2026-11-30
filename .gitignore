@@ -28,3 +28,4 @@ target
 .cache
 
 *.iml
+.java-version
