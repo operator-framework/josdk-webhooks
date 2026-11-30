@@ -36,6 +36,7 @@ jobs:
 
   # This is separate job because there were issues with git after release step, was not able to commit changes. See history.
   update-working-version:
+    needs: publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
